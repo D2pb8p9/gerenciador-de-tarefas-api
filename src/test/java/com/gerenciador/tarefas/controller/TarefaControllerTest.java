@@ -1,7 +1,6 @@
 package com.gerenciador.tarefas.controller;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
-import com.gerenciador.tarefas.exception.ResourceNotFoundException;
 import com.gerenciador.tarefas.model.Tarefa;
 import com.gerenciador.tarefas.repository.TarefaRepository;
 import org.junit.jupiter.api.Test;
@@ -21,7 +20,7 @@ import static org.springframework.test.web.servlet.request.MockMvcRequestBuilder
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.*;
 
 @WebMvcTest(TarefaController.class)
-public class TarefaControllerTest {
+class TarefaControllerTest {
     @Autowired
     private MockMvc mockMvc;
     
@@ -32,7 +31,7 @@ public class TarefaControllerTest {
     private TarefaRepository tarefaRepository;
     
     @Test
-    public void testCriarTarefa() throws Exception {
+    void testCriarTarefa() throws Exception {
         Tarefa tarefa = new Tarefa();
         tarefa.setNome("Tarefa Prova");
         tarefa.setDataEntrega(LocalDate.of(2023, 12, 31));
@@ -50,7 +49,7 @@ public class TarefaControllerTest {
     }
     
     @Test
-    public void testListarTarefas() throws Exception {
+    void testListarTarefas() throws Exception {
         Tarefa tarefa1 = new Tarefa();
         tarefa1.setId(1L);
         tarefa1.setNome("Tarefa Prova");
@@ -73,7 +72,7 @@ public class TarefaControllerTest {
     }
     
     @Test
-    public void testBuscarTarefaPorId() throws Exception {
+    void testBuscarTarefaPorId() throws Exception {
         Tarefa tarefa = new Tarefa();
         tarefa.setId(1L);
         tarefa.setNome("Tarefa Prova");
@@ -90,7 +89,7 @@ public class TarefaControllerTest {
     }
     
     @Test
-    public void testAtualizarTarefa() throws Exception {
+    void testAtualizarTarefa() throws Exception {
         Tarefa tarefaExistente = new Tarefa();
         tarefaExistente.setId(1L);
         tarefaExistente.setNome("Tarefa Antiga");
@@ -115,7 +114,7 @@ public class TarefaControllerTest {
     }
     
     @Test
-    public void testRemoverTarefa() throws Exception {
+    void testRemoverTarefa() throws Exception {
         Tarefa tarefa = new Tarefa();
         tarefa.setId(1L);
         tarefa.setNome("Tarefa Prova");
@@ -130,7 +129,7 @@ public class TarefaControllerTest {
     }
     
     @Test
-    public void testTarefaNaoEncontrada() throws Exception {
+    void testTarefaNaoEncontrada() throws Exception {
         when(tarefaRepository.findById(99L)).thenReturn(Optional.empty());
         
         mockMvc.perform(get("/tarefas/99"))

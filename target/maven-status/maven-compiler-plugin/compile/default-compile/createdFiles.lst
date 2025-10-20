@@ -1,0 +1,4 @@
+com\gerenciador\tarefas\exception\ResourceNotFoundException.class
+com\gerenciador\tarefas\controller\TarefaController.class
+com\gerenciador\tarefas\repository\TarefaRepository.class
+com\gerenciador\tarefas\model\Tarefa.class

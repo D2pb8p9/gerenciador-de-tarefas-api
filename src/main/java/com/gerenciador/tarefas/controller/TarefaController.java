@@ -12,6 +12,8 @@ import java.util.List;
 @RequestMapping("/tarefas")
 public class TarefaController {
     
+    private static final String ENTITY_NAME = "Tarefa";
+
     @Autowired
     private TarefaRepository tarefaRepository;
     
@@ -32,7 +34,7 @@ public class TarefaController {
     @GetMapping("/{id}")
     public Tarefa buscarTarefaPorId(@PathVariable Long id) {
         return tarefaRepository.findById(id)
-            .orElseThrow(() -> new ResourceNotFoundException("Tarefa", "id", id));
+            .orElseThrow(() -> new ResourceNotFoundException(ENTITY_NAME, "id", id));
     }
     
     // Atualizar tarefa
@@ -45,7 +47,7 @@ public class TarefaController {
                 tarefaExistente.setResponsavel(tarefaAtualizada.getResponsavel());
                 return tarefaRepository.save(tarefaExistente);
             })
-            .orElseThrow(() -> new ResourceNotFoundException("Tarefa", "id", id));
+            .orElseThrow(() -> new ResourceNotFoundException(ENTITY_NAME, "id", id));
     }
     
     // Remover tarefa
@@ -53,7 +55,7 @@ public class TarefaController {
     @ResponseStatus(HttpStatus.NO_CONTENT)
     public void removerTarefa(@PathVariable Long id) {
         Tarefa tarefa = tarefaRepository.findById(id)
-            .orElseThrow(() -> new ResourceNotFoundException("Tarefa", "id", id));
+            .orElseThrow(() -> new ResourceNotFoundException(ENTITY_NAME, "id", id));
         tarefaRepository.delete(tarefa);
     }
 }
